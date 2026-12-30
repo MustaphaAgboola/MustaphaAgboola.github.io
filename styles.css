@@ -154,6 +154,7 @@ a { color: inherit; }
 }
 .hero-text { min-width: 0; }
 .portrait {
+  position: relative;
   width: 250px;
   max-width: 100%;
   aspect-ratio: 4 / 5;
@@ -167,6 +168,33 @@ a { color: inherit; }
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* Pointer devices only: a warm, slightly desaturated resting state that
+   resolves to full colour on hover. Touch devices have no hover, so they
+   get the photo untreated rather than permanently washed out. */
+@media (hover: hover) {
+  .portrait img {
+    filter: grayscale(0.5) contrast(1.04);
+    transition: filter 0.45s ease, transform 0.45s ease;
+  }
+  .portrait::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    mix-blend-mode: soft-light;
+    opacity: 0.4;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+  }
+  .portrait:hover img,
+  .portrait:focus-within img {
+    filter: none;
+    transform: scale(1.035);
+  }
+  .portrait:hover::after,
+  .portrait:focus-within::after { opacity: 0; }
 }
 @media (max-width: 760px) {
   .hero-top { grid-template-columns: minmax(0, 1fr); gap: 22px; }
